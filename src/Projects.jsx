@@ -1,4 +1,34 @@
 import { useScrollAnimation } from './hooks/useScrollAnimation'
+import SectionBackground from './SectionBackground'
+
+const experiences = [
+  {
+    company: 'Freedom Property Investors',
+    role: 'Valuation Data Specialist',
+    period: 'May – November 2026',
+    accent: '#38bdf8',
+    points: [
+      'Conducted property research and gathered real estate information using CoreLogic/RP Data and realestate.com.au',
+      'Researched and analyzed comparable property sales to support property valuation and investment assessments',
+      'Reviewed property listings, floor plans, and site plans to identify features, dimensions, layouts, and specifications',
+      'Verified and processed property information, including land size, building areas, amenities, and property details',
+      'Organized and maintained property data using Microsoft Excel and Google Sheets',
+      'Ensured data accuracy, consistency, and completeness while meeting research and reporting requirements',
+    ],
+  },
+  {
+    company: 'DENR-Ecosystems Research and Development Bureau',
+    role: 'Intern',
+    period: 'August – December 2025',
+    accent: '#7c6af7',
+    points: [
+      'Developed and implemented 8 digital forms for the ERDB Forms Management System to streamline data collection and processing',
+      'Designed and managed a relational database to store and organize user-submitted form data using MySQL Workbench',
+      'Created user-friendly form designs to improve usability and workflow efficiency',
+      'Ensured data accuracy and consistency, reducing errors in submissions',
+    ],
+  },
+]
 
 const projects = [
   {
@@ -8,18 +38,14 @@ const projects = [
     tags: ['PHP', 'JavaScript', 'HTML/CSS', 'MySQL', 'Microsoft PowerPoint', 'Visual Studio Code'],
     accent: '#7c6af7',
     icon: '🌿',
-    link: '#',
-    repo: '#',
   },
   {
     title: 'ERDB Forms Management System',
     type: 'On-the-Job Training (2025)',
-    description: 'Built and structured the front-end interface including layout design, buttons, and navigation. Developed 8 digital forms and managed a relational database using MySQL Workbench at DENR-ERDB.',
-    tags: ['MySQL Workbench', 'Visual Studio Code', 'Front-End Dev','Back-End Dev', 'Database Design', 'XAMPP','Smarty Templates','Programming Languages: TPL, PHP, XML'],
+    description: 'Built and structured the front-end interface, including layout design, buttons, and navigation components. Developed 8 digital forms and managed a relational database using MySQL Workbench at DENR-ERDB.',
+    tags: ['MySQL Workbench', 'Visual Studio Code', 'Front-End Dev', 'Back-End Dev', 'Database Design', 'XAMPP', 'Smarty Templates', 'TPL', 'PHP', 'XML'],
     accent: '#e05cf7',
     icon: '🗂️',
-    link: '#',
-    repo: '#',
   },
   {
     title: 'Arduino Automated Smart Fan',
@@ -28,83 +54,99 @@ const projects = [
     tags: ['Arduino IDE', 'C++', 'Hardware', 'IoT'],
     accent: '#f7955c',
     icon: '🌀',
-    link: '#',
-    repo: '#',
   },
   {
-    title: 'Payroll Calculator & User\'s Guide',
+    title: "Payroll Calculator & User's Guide",
     type: 'Work Immersion (2022)',
     description: 'Designed a user-friendly payroll calculator interface for accurate data input. Created a comprehensive user guide to assist operators in using the system correctly.',
     tags: ['Excel', 'UI Design', 'Documentation', 'Microsoft Office'],
     accent: '#4ade80',
     icon: '🧮',
-    link: '#',
-    repo: '#',
   },
 ]
 
 export default function Projects() {
-  const [sectionRef, isSectionVisible] = useScrollAnimation()
+  const [sectionRef, visible] = useScrollAnimation()
+
+  const rv = (i = 0, extra = '') => ({
+    className: `reveal ${visible ? 'is-visible' : ''} ${extra}`.trim(),
+    style: { '--i': i },
+  })
 
   return (
-    <section id="projects" ref={sectionRef} style={{ background: 'var(--bg-2)', opacity: isSectionVisible ? 1 : 0, transform: isSectionVisible ? 'translateY(0)' : 'translateY(30px)', transition: 'opacity 0.6s ease, transform 0.6s ease' }}>
+   <section id="projects" ref={sectionRef}>
+  <SectionBackground variant="shapes" />
       <div className="container">
-        <p className="section-label">What I've built</p>
-        <h2 className="section-title">Featured <span className="gradient-text">Projects</span></h2>
+        {/* WORK EXPERIENCE */}
+        <p {...rv(0, 'section-label')}>Where I've worked</p>
+        <h2 {...rv(1, 'section-title')}>
+          Work <span className="gradient-text">Experience</span>
+        </h2>
 
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
-          {projects.map((project, index) => (
-            <article key={project.title} style={{ background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '0.85rem', transition: 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)', cursor: 'default', opacity: isSectionVisible ? 1 : 0, transform: isSectionVisible ? 'translateY(0)' : 'translateY(30px)', transitionDelay: `${index * 0.1}s`, position: 'relative', overflow: 'hidden' }}
-              onMouseEnter={e => { 
-                e.currentTarget.style.borderColor = project.accent; 
-                e.currentTarget.style.transform = 'translateY(-8px) scale(1.02)'; 
-                e.currentTarget.style.boxShadow = `0 25px 50px -12px ${project.accent}30`;
-                e.currentTarget.style.background = `linear-gradient(135deg, var(--surface) 0%, ${project.accent}08 100%)`;
-              }}
-              onMouseLeave={e => { 
-                e.currentTarget.style.borderColor = 'var(--border)'; 
-                e.currentTarget.style.transform = 'translateY(0) scale(1)'; 
-                e.currentTarget.style.boxShadow = 'none';
-                e.currentTarget.style.background = 'var(--surface)';
-              }}>
-              {/* Header */}
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-                <span style={{ fontSize: '2rem', filter: 'drop-shadow(0 0 8px rgba(124,106,247,0.3))', transition: 'transform 0.3s ease' }} onMouseEnter={e => e.target.style.transform = 'scale(1.2) rotate(5deg)'} onMouseLeave={e => e.target.style.transform = 'scale(1) rotate(0deg)'}>{project.icon}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.2rem 0.6rem', letterSpacing: '0.04em', transition: 'all 0.3s ease' }}>{project.type}</span>
+        <div className="timeline">
+          {experiences.map((exp, index) => (
+            <div key={exp.company} className="timeline-item" style={{ '--card-accent': exp.accent }}>
+              <span className="timeline-dot" />
+              <div {...rv(2 + index)}>
+                <div className="card spotlight flat" style={{ padding: '1.75rem 2rem', display: 'flex', gap: '2rem', flexWrap: 'wrap' }}>
+                  <div style={{ flex: 1, minWidth: '220px' }}>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: exp.accent, letterSpacing: '0.12em', marginBottom: '0.5rem' }}>
+                      {exp.period}
+                    </p>
+                    <h3 style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.25rem' }}>{exp.company}</h3>
+                    <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-muted)' }}>{exp.role}</p>
+                  </div>
+                  <ul style={{ flex: 2, minWidth: '260px', listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+                    {exp.points.map(point => (
+                      <li key={point} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', gap: '0.6rem', lineHeight: 1.6 }}>
+                        <span style={{ color: exp.accent, flexShrink: 0 }}>›</span>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-
-              <h3 style={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.3 }}>{project.title}</h3>
-              <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.7, marginBottom: '1rem' }}>{project.description}</p>
-
-              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-                {project.tags.map(tag => (
-                  <span key={tag} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', padding: '0.2rem 0.7rem', borderRadius: '100px', background: `${project.accent}18`, border: `1px solid ${project.accent}40`, color: project.accent, letterSpacing: '0.04em', transition: 'all 0.3s ease' }}>{tag}</span>
-                ))}
-              </div>
-            </article>
+            </div>
           ))}
         </div>
 
-        {/* Work experience callout */}
-        <div style={{ marginTop: '3rem', background: 'var(--surface)', border: '1px solid var(--border)', borderRadius: '16px', padding: '2rem', display: 'flex', gap: '2rem', alignItems: 'center', flexWrap: 'wrap' }}>
-          <div style={{ flex: 1, minWidth: '220px' }}>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.7rem', color: 'var(--accent)', letterSpacing: '0.12em', marginBottom: '0.5rem' }}>WORK EXPERIENCE</p>
-            <h3 style={{ fontWeight: 700, fontSize: '1.1rem', marginBottom: '0.3rem' }}>Internship — DENR-ERDB</h3>
-            <p style={{ fontFamily: 'var(--font-mono)', fontSize: '0.78rem', color: 'var(--text-muted)' }}>August – December 2025</p>
-          </div>
-          <ul style={{ flex: 2, minWidth: '260px', listStyle: 'none', padding: 0, display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-            {[
-              'Developed and implemented 8 digital forms for the ERDB Forms Management System',
-              'Designed and managed a relational database using MySQL Workbench',
-              'Provided first-level technical support for staff on system and network concerns',
-              'Managed user access, provisioning accounts, passwords, and firewall permissions',
-            ].map(item => (
-              <li key={item} style={{ fontFamily: 'var(--font-mono)', fontSize: '0.8rem', color: 'var(--text-muted)', display: 'flex', gap: '0.6rem', lineHeight: 1.5 }}>
-                <span style={{ color: 'var(--accent)', flexShrink: 0 }}>›</span>
-                {item}
-              </li>
-            ))}
-          </ul>
+        {/* PROJECTS */}
+        <p {...rv(4, 'section-label')}>What I've built</p>
+        <h2 {...rv(5, 'section-title')}>
+          Featured <span className="gradient-text">Projects</span>
+        </h2>
+
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '1.5rem' }}>
+          {projects.map((project, index) => (
+            <div key={project.title} {...rv(6 + index)} style={{ '--i': 6 + index, '--card-accent': project.accent }}>
+              <article className="card spotlight" style={{ padding: '2rem', height: '100%', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                  <span style={{ fontSize: '2rem' }}>{project.icon}</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.68rem', color: 'var(--text-muted)', border: '1px solid var(--border)', borderRadius: '4px', padding: '0.2rem 0.6rem', letterSpacing: '0.04em' }}>
+                    {project.type}
+                  </span>
+                </div>
+
+                <h3 style={{ fontWeight: 700, fontSize: '1rem', lineHeight: 1.3 }}>{project.title}</h3>
+                <p style={{ color: 'var(--text-muted)', fontSize: '0.88rem', lineHeight: 1.7, flex: 1 }}>{project.description}</p>
+
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginTop: '0.5rem' }}>
+                  {project.tags.map(tag => (
+                    <span
+                      key={tag}
+                      style={{
+                        fontFamily: 'var(--font-mono)', fontSize: '0.7rem', padding: '0.2rem 0.7rem',
+                        borderRadius: '100px', background: `${project.accent}18`,
+                        border: `1px solid ${project.accent}40`, color: project.accent, letterSpacing: '0.04em',
+                      }}
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            </div>
+          ))}
         </div>
       </div>
     </section>
