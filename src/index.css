@@ -964,3 +964,11 @@ section > .container,
 }
 
 .spotlight::after { display: none; }
+
+/* Contact form box: no hover animation */
+#contact form.card,
+#contact form.card:hover {
+  transform: none;
+  border-color: var(--border);
+  box-shadow: none;
+}
